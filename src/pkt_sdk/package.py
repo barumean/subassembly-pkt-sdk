@@ -104,6 +104,11 @@ def read_pkt(path: str | Path, *, limits: Limits = Limits()) -> Document:
     """Safely read and classify an archive, preserving the original ZIP bytes."""
     with Path(path).open("rb") as stream:
         original = stream.read(limits.archive + 1)
+    return read_pkt_bytes(original, limits=limits)
+
+
+def read_pkt_bytes(original: bytes, *, limits: Limits = Limits()) -> Document:
+    """Validate a bounded ZIP byte string without extracting it."""
     if len(original) > limits.archive:
         raise PackageError("PKG-002", "archive size limit")
     members: list[Member] = []
