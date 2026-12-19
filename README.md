@@ -4,7 +4,7 @@ Independent Python tools for Autodesk Civil 3D Subassembly PKT packages. Not an 
 
 ## Status: v0.1 development
 
-Implemented: static ZIP inspection, XML safety checks, ATC execution-reference classification, file manifests and byte-identical round trips. ATC/XAML/CFG metadata analysis, static workflow/geometry-reference graphs, and experimental numeric input-default patching are available. No Autodesk execution, production editing, or generation yet. The package is never executed.
+Implemented: static ZIP inspection, XML safety checks, ATC execution-reference classification, file manifests and byte-identical round trips. ATC/XAML/CFG metadata analysis, static workflow/geometry-reference graphs, and experimental numeric input-default patching are available. Experimental linear PKT generation is also available; no Autodesk execution or production editing/generation yet. The package is never executed.
 
 ## Quick start
 
@@ -19,6 +19,21 @@ pkt graph input.pkt
 pkt roundtrip input.pkt --out copy.pkt
 python -m unittest discover -s tests -v
 ```
+
+## Experimental linear PKT generation
+
+The independent linear builder supports Point (DeltaXAndDeltaY), straight Link,
+simple closed Shape and numeric input defaults. It validates default geometry,
+generates a new seven-member candidate and re-reads it statically.
+
+```sh
+pkt registry
+pkt check-model examples/linear-rectangle.json
+pkt generate examples/linear-rectangle.json --experimental --out trial.pkt
+```
+
+This does **not** certify Autodesk import or execution. Use isolated test copies.
+See [generation contract](docs/linear-generator.md).
 
 ## Static activity graph
 

@@ -5,6 +5,9 @@ import json
 import sys
 from .analysis import analyze_pkt
 from .graph import graph_pkt
+from .registry import registry
+from .model import load_model, validate_model
+from .generator import generate_pkt
 from .editor import plan_parameter, apply_parameter
 from .package import PackageError, inspect_pkt, read_pkt, validate_pkt, write_pkt
 
@@ -23,8 +26,26 @@ def main(argv=None) -> int:
             command.add_argument("--experimental", action="store_true")
         if name == "set-parameter":
             command.add_argument("--expected-sha256", required=True)
+    commands.add_parser("registry")
+    check = commands.add_parser("check-model")
+    check.add_argument("input")
+    generate = commands.add_parser("generate")
+    generate.add_argument("input")
+    generate.add_argument("--out", required=True)
+    generate.add_argument("--experimental", action="store_true")
     args = parser.parse_args(argv)
     try:
+        if args.command in ("registry","check-model","generate"):
+            if args.command=="registry":
+                result=registry()
+            elif args.command=="check-model":
+                result=validate_model(load_model(args.input))
+            else:
+                doc,result=generate_pkt(load_model(args.input),experimental=args.experimental)
+                result["output"]=args.out
+                write_pkt(doc,args.out)
+            print(json.dumps(result,ensure_ascii=False,indent=2))
+            return 0
         doc = read_pkt(args.input)
         if args.command == "inspect":
             result = inspect_pkt(doc)

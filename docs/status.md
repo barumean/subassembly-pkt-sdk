@@ -21,14 +21,22 @@
 1. Objective: move beyond XML inventory to explicit control edges and cautious geometry-reference candidates.
 2. Implementation: per-member and per-Flowchart IDs, StartNode/Next/True/False/Default/cases, scoped element and attribute XAML references, membership separate from execution edges, Sequence order, recognized reachability and cycles. Literal Point/Link/Shape definitions and references, auto-links and bounded structural dominance/reachability evidence. New `graph` CLI/API.
 3. Regression prevention: synthetic tests for inline/reference syntax, cycles, nested scopes, duplicates, conflicting slots, namespace spoofing, nulls, Switch, sequence order, branch joins, missing and ambiguous geometry candidates, DLL association and CLI. No external binaries or PKTs committed.
-4. Verification: 31/31 local tests passed. 28 local PKTs (26 XAML members) yielded 58 Flowcharts, 528 flow nodes, 75 Sequences, 566 resolved control edges, 3 explicit terminal edges, and 528 resolved membership entries. All 58 charts passed the recognized-structure criterion, with two nodes not reached by recognized edges; none with a recognized cycle. 584 literal definitions and 721 geometry reference occurrences: 659 unique candidates, 53 multiple candidates, 9 no observed definition. Candidate status is not a host verdict. Current CI pending at commit time.
+4. Verification: 31/31 local tests passed. 28 local PKTs (26 XAML members) yielded 58 Flowcharts, 528 flow nodes, 75 Sequences, 566 resolved control edges, 3 explicit terminal edges, and 528 resolved membership entries. All 58 charts passed the recognized-structure criterion, with two nodes not reached by recognized edges; none with a recognized cycle. 584 literal definitions and 721 geometry reference occurrences: 659 unique candidates, 53 multiple candidates, 9 no observed definition. Candidate status is not a host verdict. Graph commit CI passed (run 50462979364).
 5. Remaining risk: graph structure does not prove runtime behavior. Expressions, complex/implicit geometry outputs, branch-dependent availability, genuine XAML namescopes, nested execution, typed switch equality and Autodesk import remain unverified. No graph edits or generation enabled. W21 remains partial.
 
+## W30–W32: experimental linear generation
+
+1. Objective: create a constrained model-to-PKT path while keeping the production host gate closed.
+2. Implementation: profile registry, versioned linear JSON Schema and semantic validator, numeric input references, Point/Link/Shape builders, independent default geometry/topology checks, fresh GUIDs, seven XML members, and static post-generation cross-file audit. New `registry`, `check-model`, `generate --experimental` commands.
+3. Regression prevention: strict inputs and limited codes/identifiers, no external XAML/metadata, no arbitrary expressions, no overwrite; tests for invalid numbers, duplicates, forward references, zero length, invalid/self-crossing ring, XML escaping, output gating and read-back including editor interoperability.
+4. Verification: 42 local unit tests passed. JSON Schema validated locally against one positive and three negative fixtures. Generated synthetic rectangular layer (4 points, 4 links, 1 shape), 3.5 m by 0.2 m, independent area 0.70 m²; archive re-read and all four static audit checks passed. No generated binary or third-party assets committed. Current CI pending.
+5. Remaining risk: no actual SAC/Civil 3D import or execution; unverified minimal XAML/preview metadata and profile behavior; no targets, expression evaluator, branches, left-side or full IR support. Default geometry check does not guarantee validity after input changes. Production generation stays gated by W00/L5/L6.
+
 ## Next milestones
-- Expand parameter and CFG/profile inventory into typed IR; classify targets and expand typed reference rules and branch dataflow.
+- Expand the restricted linear generation model toward typed full IR; classify targets and expand branch dataflow.
 - Expand round-trip regression coverage with 43-sample original corpus when available.
 - Run PktForge/SAC/Civil 3D compatibility baseline on Windows.
 - Expand patch cross-file checks and profile coverage only after host results.
-- Implement activity registry for generation only after compatible host profile verification.
+- Run host baseline for the linear generator and adjust candidate profile before expanding supported activities.
 
 Do not mark the SDK as Autodesk-compatible until successful host results are recorded.

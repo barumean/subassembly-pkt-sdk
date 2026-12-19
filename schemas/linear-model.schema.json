@@ -1,0 +1,339 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PKT SDK linear generation input (experimental)",
+  "description": "Structural constraints only. Python validation also checks names, numeric precision, references, geometry and topology.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "profile_id",
+    "package_mode",
+    "name",
+    "units",
+    "parameters",
+    "nodes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1-linear"
+    },
+    "profile_id": {
+      "const": "sac-13.7-xaml-candidate"
+    },
+    "package_mode": {
+      "const": "xaml"
+    },
+    "name": {
+      "$ref": "#/$defs/name"
+    },
+    "units": {
+      "const": "m"
+    },
+    "metadata": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "description": {
+          "type": "string",
+          "maxLength": 256
+        }
+      },
+      "additionalProperties": false
+    },
+    "parameters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/parameter"
+      },
+      "maxItems": 64
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/CreatePoint"
+          },
+          {
+            "$ref": "#/$defs/CreateLink"
+          },
+          {
+            "$ref": "#/$defs/CreateShape"
+          }
+        ]
+      },
+      "maxItems": 256,
+      "minItems": 1
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "name": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}$"
+    },
+    "point": {
+      "type": "string",
+      "pattern": "^P[1-9][0-9]{0,5}$"
+    },
+    "link": {
+      "type": "string",
+      "pattern": "^L[1-9][0-9]{0,5}$"
+    },
+    "shape": {
+      "type": "string",
+      "pattern": "^S[1-9][0-9]{0,5}$"
+    },
+    "number": {
+      "type": "number",
+      "minimum": -1000000,
+      "maximum": 1000000
+    },
+    "codes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_ -]{1,64}$"
+      },
+      "maxItems": 32,
+      "uniqueItems": true
+    },
+    "literal": {
+      "type": "object",
+      "required": [
+        "kind",
+        "value"
+      ],
+      "properties": {
+        "kind": {
+          "const": "literal"
+        },
+        "value": {
+          "$ref": "#/$defs/number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "reference": {
+      "type": "object",
+      "required": [
+        "kind",
+        "value"
+      ],
+      "properties": {
+        "kind": {
+          "const": "reference"
+        },
+        "value": {
+          "$ref": "#/$defs/name"
+        }
+      },
+      "additionalProperties": false
+    },
+    "argument": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/literal"
+        },
+        {
+          "$ref": "#/$defs/reference"
+        }
+      ]
+    },
+    "parameter": {
+      "type": "object",
+      "required": [
+        "name",
+        "type",
+        "direction",
+        "default"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/name"
+        },
+        "type": {
+          "const": "double"
+        },
+        "direction": {
+          "const": "input"
+        },
+        "default": {
+          "$ref": "#/$defs/literal"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CreatePoint": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "activity",
+        "attrs",
+        "arguments"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "const": "activity"
+        },
+        "activity": {
+          "const": "CreatePoint"
+        },
+        "attrs": {
+          "type": "object",
+          "required": [
+            "point",
+            "from_point"
+          ],
+          "properties": {
+            "point": {
+              "$ref": "#/$defs/point"
+            },
+            "from_point": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/point"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "codes": {
+              "$ref": "#/$defs/codes"
+            }
+          },
+          "additionalProperties": false
+        },
+        "arguments": {
+          "type": "object",
+          "required": [
+            "dx",
+            "dy"
+          ],
+          "properties": {
+            "dx": {
+              "$ref": "#/$defs/argument"
+            },
+            "dy": {
+              "$ref": "#/$defs/argument"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "CreateLink": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "activity",
+        "attrs",
+        "arguments"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "const": "activity"
+        },
+        "activity": {
+          "const": "CreateLink"
+        },
+        "attrs": {
+          "type": "object",
+          "required": [
+            "link",
+            "start_point",
+            "end_point"
+          ],
+          "properties": {
+            "link": {
+              "$ref": "#/$defs/link"
+            },
+            "start_point": {
+              "$ref": "#/$defs/point"
+            },
+            "end_point": {
+              "$ref": "#/$defs/point"
+            },
+            "codes": {
+              "$ref": "#/$defs/codes"
+            }
+          },
+          "additionalProperties": false
+        },
+        "arguments": {
+          "type": "object",
+          "required": [],
+          "properties": {},
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "CreateShape": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "activity",
+        "attrs",
+        "arguments"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "const": "activity"
+        },
+        "activity": {
+          "const": "CreateShape"
+        },
+        "attrs": {
+          "type": "object",
+          "required": [
+            "shape",
+            "links"
+          ],
+          "properties": {
+            "shape": {
+              "$ref": "#/$defs/shape"
+            },
+            "links": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/link"
+              },
+              "maxItems": 128,
+              "minItems": 3,
+              "uniqueItems": true
+            },
+            "codes": {
+              "$ref": "#/$defs/codes"
+            }
+          },
+          "additionalProperties": false
+        },
+        "arguments": {
+          "type": "object",
+          "required": [],
+          "properties": {},
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
