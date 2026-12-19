@@ -1,7 +1,25 @@
 # Subassembly PKT SDK
 
-An independent Python toolkit for inspecting, validating, and eventually editing and generating Autodesk Civil 3D Subassembly PKT packages.
+Independent Python tools for Autodesk Civil 3D Subassembly PKT packages. Not an official Autodesk SDK.
 
-**Status:** early development; Autodesk compatibility is not yet verified. Not an official Autodesk SDK.
+## Status: v0.1 development
 
-The first milestone is a read-only package inspection and lossless round trip. Third-party PKT files and vendor binaries are not distributed in this repository.
+Implemented: static ZIP inspection, XML safety checks, ATC execution-reference classification, file manifests and byte-identical round trips. No Autodesk execution, parameter editing, or generation yet. The package is never executed.
+
+## Quick start
+
+Python 3.11+; no runtime dependencies for the first milestone.
+
+```sh
+python -m pip install -e .
+pkt inspect input.pkt
+pkt validate input.pkt
+pkt roundtrip input.pkt --out copy.pkt
+python -m unittest discover -s tests -v
+```
+
+- [Integrated SDK specification (Korean)](docs/sdk-specification.md)
+- [Development status](docs/status.md)
+- [Agent instructions](AGENTS.md)
+
+Third-party source, vendor binaries, and sample PKTs are not checked in. Use synthetic fixtures for public CI. A static pass is not evidence of SAC/Civil 3D compatibility.

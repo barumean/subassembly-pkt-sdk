@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "subassembly-pkt-sdk"
+version = "0.1.0.dev0"
+description = "Static inspection and lossless round trips for Civil 3D PKT packages"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+pkt = "pkt_sdk.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
