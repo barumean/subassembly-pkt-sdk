@@ -13,11 +13,19 @@
 1. Objective: inspect parameters, profile fields and activity/reference occurrences; test a minimal synchronized default edit without relying on proprietary runtime.
 2. Implementation: ATC Params and XAML members/source paths, CFG leaf fields, SAC activities and selected WF elements, raw reference occurrences, opt-in patch plan and two UTF-8 lexical replacements for matching numeric input Double defaults in one XAML-reference profile (13.7.145.0).
 3. Regression prevention: revalidate source bytes, require exact plan/source hash, reject DLL/mixed/ambiguous/incompatible packages, reparse edited archive and verify unrelated member contents. Synthetic fixtures only in public CI.
-4. Verification: 20 local tests passed. 28 local reference files yielded 261 ATC parameter entries, 447 XAML declarations, 1,971 activity element occurrences, and 2,025 raw reference occurrences. One eligible numeric change per XAML-reference package (8/8) passed static re-read and unrelated member hash checks. These counts are occurrences, not unique kinds or successfully resolved references. Prior bootstrap GitHub Actions run passed; current commit CI pending at time of writing.
+4. Verification: 20 local tests passed. 28 local reference files yielded 261 ATC parameter entries, 447 XAML declarations, 1,971 activity element occurrences, and 2,025 raw reference occurrences. One eligible numeric change per XAML-reference package (8/8) passed static re-read and unrelated member hash checks. These counts are occurrences, not unique kinds or successfully resolved references. Prior bootstrap GitHub Actions run passed; this patch commit also passed GitHub Actions (run 50461259786).
 5. Remaining risk: no SAC/Civil 3D execution, no semantic expression evaluation, no target interpretation or reference graph resolution, no stable full IR. Exact version and lexical structure are necessary but not sufficient for compatibility. Editing remains experimental; all host tests are pending.
 
+## W21: Activity reference and workflow graph (static prototype)
+
+1. Objective: move beyond XML inventory to explicit control edges and cautious geometry-reference candidates.
+2. Implementation: per-member and per-Flowchart IDs, StartNode/Next/True/False/Default/cases, scoped element and attribute XAML references, membership separate from execution edges, Sequence order, recognized reachability and cycles. Literal Point/Link/Shape definitions and references, auto-links and bounded structural dominance/reachability evidence. New `graph` CLI/API.
+3. Regression prevention: synthetic tests for inline/reference syntax, cycles, nested scopes, duplicates, conflicting slots, namespace spoofing, nulls, Switch, sequence order, branch joins, missing and ambiguous geometry candidates, DLL association and CLI. No external binaries or PKTs committed.
+4. Verification: 31/31 local tests passed. 28 local PKTs (26 XAML members) yielded 58 Flowcharts, 528 flow nodes, 75 Sequences, 566 resolved control edges, 3 explicit terminal edges, and 528 resolved membership entries. All 58 charts passed the recognized-structure criterion, with two nodes not reached by recognized edges; none with a recognized cycle. 584 literal definitions and 721 geometry reference occurrences: 659 unique candidates, 53 multiple candidates, 9 no observed definition. Candidate status is not a host verdict. Current CI pending at commit time.
+5. Remaining risk: graph structure does not prove runtime behavior. Expressions, complex/implicit geometry outputs, branch-dependent availability, genuine XAML namescopes, nested execution, typed switch equality and Autodesk import remain unverified. No graph edits or generation enabled. W21 remains partial.
+
 ## Next milestones
-- Expand parameter and CFG/profile inventory into typed IR; classify targets and resolve references.
+- Expand parameter and CFG/profile inventory into typed IR; classify targets and expand typed reference rules and branch dataflow.
 - Expand round-trip regression coverage with 43-sample original corpus when available.
 - Run PktForge/SAC/Civil 3D compatibility baseline on Windows.
 - Expand patch cross-file checks and profile coverage only after host results.

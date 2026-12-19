@@ -4,6 +4,7 @@ import argparse
 import json
 import sys
 from .analysis import analyze_pkt
+from .graph import graph_pkt
 from .editor import plan_parameter, apply_parameter
 from .package import PackageError, inspect_pkt, read_pkt, validate_pkt, write_pkt
 
@@ -11,7 +12,7 @@ from .package import PackageError, inspect_pkt, read_pkt, validate_pkt, write_pk
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="pkt")
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("inspect", "validate", "roundtrip", "analyze", "plan-parameter", "set-parameter"):
+    for name in ("inspect", "validate", "roundtrip", "analyze", "graph", "plan-parameter", "set-parameter"):
         command = commands.add_parser(name)
         command.add_argument("input")
         if name in ("roundtrip", "set-parameter"):
@@ -31,6 +32,8 @@ def main(argv=None) -> int:
             result = validate_pkt(doc)
         elif args.command == "analyze":
             result = analyze_pkt(doc)
+        elif args.command == "graph":
+            result = graph_pkt(doc)
         elif args.command in ("plan-parameter", "set-parameter"):
             plan = plan_parameter(doc, args.name, args.value, experimental=args.experimental)
             result = asdict(plan)

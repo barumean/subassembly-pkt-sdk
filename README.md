@@ -4,7 +4,7 @@ Independent Python tools for Autodesk Civil 3D Subassembly PKT packages. Not an 
 
 ## Status: v0.1 development
 
-Implemented: static ZIP inspection, XML safety checks, ATC execution-reference classification, file manifests and byte-identical round trips. ATC/XAML/CFG metadata analysis and experimental numeric input-default patching are available. No Autodesk execution, production editing, or generation yet. The package is never executed.
+Implemented: static ZIP inspection, XML safety checks, ATC execution-reference classification, file manifests and byte-identical round trips. ATC/XAML/CFG metadata analysis, static workflow/geometry-reference graphs, and experimental numeric input-default patching are available. No Autodesk execution, production editing, or generation yet. The package is never executed.
 
 ## Quick start
 
@@ -15,9 +15,17 @@ python -m pip install -e .
 pkt inspect input.pkt
 pkt validate input.pkt
 pkt analyze input.pkt
+pkt graph input.pkt
 pkt roundtrip input.pkt --out copy.pkt
 python -m unittest discover -s tests -v
 ```
+
+## Static activity graph
+
+`pkt graph input.pkt` reports recognized Flowchart edges, scoped XAML references,
+Sequence child order, and candidate Point/Link/Shape dependencies. A unique
+candidate is not a runtime binding. No XAML or expressions are executed.
+See [graph contract and limits](docs/activity-graph.md).
 
 ## Experimental parameter patch (test copies only)
 
