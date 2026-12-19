@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+build/
+dist/
+.env
+*.pkt
+*.dll
+*.dwg
+*.dxf
+*.zip
+local-fixtures/
+test-output/

@@ -1,0 +1,134 @@
+{
+  "schema_version": "0.1",
+  "status": "observed_not_validated",
+  "source": "Supplied functional specification v0.1; 43 sample inventory (not reverified)",
+  "activation": "none",
+  "activities": [
+    {
+      "name": "CreatePoint",
+      "observed_count": 278,
+      "generation_status": "not_implemented",
+      "host_verified": false
+    },
+    {
+      "name": "CreateLink",
+      "observed_count": 74,
+      "generation_status": "not_implemented",
+      "host_verified": false
+    },
+    {
+      "name": "CreateShape",
+      "observed_count": 27,
+      "generation_status": "not_implemented",
+      "host_verified": false
+    },
+    {
+      "name": "CreateAuxPoint",
+      "observed_count": 16,
+      "generation_status": "not_implemented",
+      "host_verified": false
+    },
+    {
+      "name": "CreateAuxLink",
+      "observed_count": 2,
+      "generation_status": "not_implemented",
+      "host_verified": false
+    },
+    {
+      "name": "InternalVariableDefine",
+      "observed_count": 9,
+      "generation_status": "not_implemented",
+      "host_verified": false
+    },
+    {
+      "name": "SetVariableValue",
+      "observed_count": 20,
+      "generation_status": "not_implemented",
+      "host_verified": false
+    },
+    {
+      "name": "SetOutputParameterValue",
+      "observed_count": 2,
+      "generation_status": "not_implemented",
+      "host_verified": false
+    },
+    {
+      "name": "CustomErrorReportActivity",
+      "observed_count": 1,
+      "generation_status": "not_implemented",
+      "host_verified": false
+    },
+    {
+      "name": "SetMarkPointActivity",
+      "observed_count": 1,
+      "generation_status": "not_implemented",
+      "host_verified": false
+    },
+    {
+      "name": "GetMarkPointActivity",
+      "observed_count": 1,
+      "generation_status": "not_implemented",
+      "host_verified": false
+    },
+    {
+      "name": "GetAuxMarkPointActivity",
+      "observed_count": 1,
+      "generation_status": "not_implemented",
+      "host_verified": false
+    },
+    {
+      "name": "LinkIntersection",
+      "observed_count": 11,
+      "generation_status": "not_implemented",
+      "host_verified": false
+    },
+    {
+      "name": "AuxIntersection",
+      "observed_count": 1,
+      "generation_status": "not_implemented",
+      "host_verified": false
+    },
+    {
+      "name": "CreateCurve",
+      "observed_count": 7,
+      "generation_status": "not_implemented",
+      "host_verified": false
+    },
+    {
+      "name": "CreateAuxCurve",
+      "observed_count": 1,
+      "generation_status": "not_implemented",
+      "host_verified": false
+    },
+    {
+      "name": "CreateOffset",
+      "observed_count": 1,
+      "generation_status": "not_implemented",
+      "host_verified": false
+    },
+    {
+      "name": "FilletArcActivity",
+      "observed_count": 2,
+      "generation_status": "not_implemented",
+      "host_verified": false
+    },
+    {
+      "name": "RoundDayLightActivity",
+      "observed_count": 1,
+      "generation_status": "not_implemented",
+      "host_verified": false
+    },
+    {
+      "name": "StripSurfaceActivity",
+      "observed_count": 6,
+      "generation_status": "not_implemented",
+      "host_verified": false
+    },
+    {
+      "name": "StripSurfaceAuxActivity",
+      "observed_count": 1,
+      "generation_status": "not_implemented",
+      "host_verified": false
+    }
+  ]
+}

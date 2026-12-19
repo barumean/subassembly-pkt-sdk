@@ -1,0 +1,23 @@
+{
+  "schema_version": "0.1-linear",
+  "profile_id": "sac-13.7-xaml-candidate",
+  "package_mode": "xaml",
+  "name": "TestRectangularLayer",
+  "units": "m",
+  "metadata": {"description": "Synthetic rectangular layer - SDK trial only"},
+  "parameters": [
+    {"name": "Width", "type": "double", "direction": "input", "default": {"kind": "literal", "value": 3.5}},
+    {"name": "Thickness", "type": "double", "direction": "input", "default": {"kind": "literal", "value": -0.2}}
+  ],
+  "nodes": [
+    {"id": "n1", "kind": "activity", "activity": "CreatePoint", "attrs": {"point": "P1", "from_point": null}, "arguments": {"dx": {"kind": "literal", "value": 0}, "dy": {"kind": "literal", "value": 0}}},
+    {"id": "n2", "kind": "activity", "activity": "CreatePoint", "attrs": {"point": "P2", "from_point": "P1"}, "arguments": {"dx": {"kind": "reference", "value": "Width"}, "dy": {"kind": "literal", "value": 0}}},
+    {"id": "n3", "kind": "activity", "activity": "CreatePoint", "attrs": {"point": "P3", "from_point": "P2"}, "arguments": {"dx": {"kind": "literal", "value": 0}, "dy": {"kind": "reference", "value": "Thickness"}}},
+    {"id": "n4", "kind": "activity", "activity": "CreatePoint", "attrs": {"point": "P4", "from_point": "P1"}, "arguments": {"dx": {"kind": "literal", "value": 0}, "dy": {"kind": "reference", "value": "Thickness"}}},
+    {"id": "n5", "kind": "activity", "activity": "CreateLink", "attrs": {"link": "L1", "start_point": "P1", "end_point": "P2", "codes": ["Top"]}, "arguments": {}},
+    {"id": "n6", "kind": "activity", "activity": "CreateLink", "attrs": {"link": "L2", "start_point": "P2", "end_point": "P3"}, "arguments": {}},
+    {"id": "n7", "kind": "activity", "activity": "CreateLink", "attrs": {"link": "L3", "start_point": "P3", "end_point": "P4", "codes": ["Datum"]}, "arguments": {}},
+    {"id": "n8", "kind": "activity", "activity": "CreateLink", "attrs": {"link": "L4", "start_point": "P4", "end_point": "P1"}, "arguments": {}},
+    {"id": "n9", "kind": "activity", "activity": "CreateShape", "attrs": {"shape": "S1", "links": ["L1", "L2", "L3", "L4"], "codes": ["Pave"]}, "arguments": {}}
+  ]
+}
